@@ -1,0 +1,26 @@
+# LaTeX build output — keep the folder itself, ignore its contents
+Build/*
+!Build/.gitkeep
+*.aux
+*.bbl
+*.bbl-SAVE-ERROR
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.synctex.gz
+*.synctex(busy)
+*.toc
+
+# macOS
+.DS_Store
+
+# Local plotting/cache directories
+.cache/
+.matplotlib-cache/
+__pycache__/
+*.pyc

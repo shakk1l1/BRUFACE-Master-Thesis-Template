@@ -1,0 +1,86 @@
+%%
+%% vubprivate.sty — VUB/ULB color and font helpers for the BRUFACE thesis template.
+%%
+%% Copyright 2016-2020 Ruben De Smet (original texlive-vub)
+%% Copyright 2026 Thibault Fesler (BRUFACE adaptations)
+%%
+%% This file is based on and adapted from the texlive-vub project:
+%%   https://gitlab.com/rubdos/texlive-vub
+%%
+%% This work may be distributed and/or modified under the
+%% conditions of the LaTeX Project Public License, either version 1.3c
+%% of this license or (at your option) any later version.
+%% The latest version of this license is in
+%%   http://www.latex-project.org/lppl.txt
+%%
+%% This work has the LPPL maintenance status `maintained'.
+%%
+%% The Current Maintainer of this work is Thibault Fesler.
+%%
+%% This work consists of the files listed in MANIFEST.md.
+%%
+%% This file is a modified/adapted version of vub.sty and is not
+%% maintained by the Current Maintainer of texlive-vub.
+%%
+\ProvidesPackage{vubprivate}[2026/05/15 v1.0 VUB/ULB color and font helpers (modified from texlive-vub)]
+\RequirePackage{color}
+\RequirePackage{ifxetex}
+\RequirePackage{ifluatex}
+
+% https://tex.stackexchange.com/questions/47576/combining-ifxetex-and-ifluatex-with-the-logical-or-operation
+\newif\ifxetexorluatex
+\ifxetex
+  \xetexorluatextrue
+\else
+  \ifluatex
+    \xetexorluatextrue
+  \else
+    \xetexorluatexfalse
+  \fi
+\fi
+
+\RequirePackage{kvoptions}
+\DeclareBoolOption[false]{spotcolors}
+\DeclareComplementaryOption{nospotcolors}{spotcolors}
+\ProcessKeyvalOptions*{}
+
+\ifvubprivate@spotcolors
+    \RequirePackage{colorspace}
+    % Define our lovely new colors
+    \definespotcolor{vuboranje}{PANTONE 021}{0,.78,1.,0}
+    \definespotcolor{vubbleu}{PANTONE 286}{1,.8,.16,.03}
+    \definespotcolor{ulbblue}{PANTONE 287 C}{1,.75,.02,.18}
+\else
+    \definecolor{vuboranje}{cmyk}{0,.78,1.,0}
+    \definecolor{vubbleu}{cmyk}{1,.8,.16,.03}
+    \definecolor{ulbblue}{cmyk}{1,.75,.02,.18}
+\fi
+
+\ifxetexorluatex
+\RequirePackage{fontspec}
+\newfontfamily\tgadventor{TeX Gyre Adventor}
+\fi
+
+\def\triangleH{27.7mm}%
+\newcommand\vubtriangle{%
+    % triangle w=10mm, h=27.7mm
+    \begin{tikzpicture}%
+    \fill [fill=vuboranje] (0, 0) -- (0, \triangleH) -- (-10mm, \triangleH) -- cycle;%
+    \end{tikzpicture}%
+}
+
+\newcommand\vubfont[1]{%
+    \ifxetexorluatex
+    \tgadventor{#1}
+    \else
+    \usefont{T1}{qag}{m}{n}#1%
+    \fi
+}
+
+\newcommand\vubfontbf[1]{%
+    \ifxetexorluatex
+    \textbf{\tgadventor{#1}}
+    \else
+    \usefont{T1}{qag}{b}{n}#1%
+    \fi
+}

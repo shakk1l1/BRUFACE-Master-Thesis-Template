@@ -1,0 +1,189 @@
+\documentclass[a4paper]{book}
+
+% Local style package files are kept out of the project root.
+\makeatletter
+\def\input@path{{Style/}}
+\makeatother
+
+% Load the VUB package.
+% This has many options, please read the documentation at
+% https://gitlab.com/rubdos/texlive-vub
+\usepackage{bruface}
+
+% Some highly suggested packages, please read their manuals.
+\usepackage[svgnames,x11names,table]{xcolor}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true, %set true if you want colored links
+    linktoc=all,     %set to all if you want both sections and subsections linked
+    linkcolor=NavyBlue,  %choose some color if you want links to stand out
+    citecolor    = blue
+}
+
+\usepackage{amsmath}
+\usepackage[nameinlink]{cleveref}
+\crefname{appendix}{appendix}{appendices}
+\Crefname{appendix}{Appendix}{Appendices}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{arydshln}
+\usepackage{rotating}
+\usepackage{hhline}
+\usepackage{colortbl}
+\usepackage{tikz}
+\usepackage{tikz-3dplot} % IMPORTANT: provides tdplot_main_coords
+\usetikzlibrary{arrows.meta,calc,decorations.pathreplacing,decorations.markings,positioning, shapes.misc, backgrounds, decorations.pathmorphing}
+\usepackage[american]{circuitikz}
+
+% Bibliography management with biblatex and biber.
+\usepackage[backend=biber,bibstyle=ieee,citestyle=numeric-comp,sorting=nty,maxbibnames=10]{biblatex}
+\DeclareFieldFormat{urldate}{(Visited on: #1)}
+\urlstyle{same}
+\addbibresource{Content/Bibliography/biblio.bib}
+\DeclareSourcemap{
+  \maps[datatype=bibtex]{
+    \map{
+      \step[fieldset=abstract, null]
+    }
+  }
+}
+
+% For better handling of acronyms and abbreviations.
+\usepackage{acro}
+\acsetup{case-sensitive = false}
+
+% For better handling of code listings. and for better handling of appendices.
+\usepackage[toc,page]{appendix}
+
+% Other useful packages.
+\usepackage[colorinlistoftodos]{todonotes} % une todolist
+\setlength{\parindent}{1em} % Set paragraph indentation
+\setlength{\parskip}{0.3em} % Set space between paragraphs
+\usepackage{color}   %May be necessary if you want to color links
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{listings}
+\renewcommand{\lstlistingname}{Listing}
+\lstdefinestyle{NEQAIRinput}{
+    basicstyle=\ttfamily\footnotesize,
+    backgroundcolor=\color{gray!6},
+    frame=single,
+    framesep=5pt,
+    rulecolor=\color{gray!40},
+    breaklines=true,
+    keepspaces=true,
+    showstringspaces=false,
+    captionpos=b,
+    morecomment=[l]{***},
+    commentstyle=\color{gray!65}\itshape,
+    moredelim=[l][\color{gray!55}]{---},
+}
+\lstdefinestyle{dat}{
+    basicstyle=\ttfamily\footnotesize,
+    backgroundcolor=\color{NavyBlue!5},
+    frame=single,
+    framesep=5pt,
+    rulecolor=\color{NavyBlue!25},
+    numbers=left,
+    numberstyle=\tiny\color{gray!70},
+    numbersep=8pt,
+    breaklines=true,
+    keepspaces=true,
+    showstringspaces=false,
+    captionpos=b,
+    morecomment=[l]{\#},
+    commentstyle=\color{gray!70}\itshape,
+}
+
+%========================================================
+% Main doc
+%========================================================
+
+
+% -----------------------------------------------------------------------
+% TITLE PAGE — fill in your own information below
+% -----------------------------------------------------------------------
+% Example (Thibault Fesler, 2025-2026):
+%
+%   \title{Towards standardised RF plasma testing in the VKI DRAG-ON facility
+%          for evaluating atomic oxygen material degradation}
+%   \pretitle{\flushleft{Master of Science in electro-mechanical engineering,
+%             professional focus — Module Aeronautics}}
+%   \subtitle{In collaboration with the von Karman Institute for Fluid Dynamics}
+%   \author{Thibault Fesler}
+%   \date{2025--2026}
+%   \supervisor{Prof. Thierry Magin, ULB - Université libre de Bruxelles}
+%   \cosupervisor{Dr. Damien Le Quang, VKI - von Karman Institute for Fluid Dynamics}
+%   \programme{Electromechanical Engineering}
+%   \partnerlogo{Style/vki-blue-rectangular-new_RGB.jpg}
+% -----------------------------------------------------------------------
+
+\title{Your Thesis Title}
+
+% Degree description shown above the title.
+\pretitle{\flushleft{Master of Science in …, professional focus — …}}
+
+% Subtitle (e.g. institutional collaboration). Comment out if not needed.
+%\subtitle{In collaboration with …}
+
+\author{Your Name}
+\date{20XX--20XX}
+
+% Primary supervisor (required).
+\supervisor{Prof. First Last, Affiliation}
+
+% Co-supervisor (optional). Comment out if not needed.
+%\cosupervisor{Dr. First Last, Affiliation}
+
+\programme{Your Master's Programme}
+
+% Partner / collaboration logo shown on the title page (optional).
+% Uncomment and set the path to your institution's logo file.
+% Supported formats: jpg, png, pdf.
+% Example: \partnerlogo{Style/vki-blue-rectangular-new_RGB.jpg}
+\partnerlogo{Style/your-partner-logo.jpg}
+
+\input{Content/00_FrontMatter/2.0_Abbreviations}
+
+\begin{document}
+\frontmatter
+\maketitle%
+
+\input{Content/00_FrontMatter/0.0_Abstract.tex}
+
+\input{Content/00_FrontMatter/1.0_Acknowledgements.tex}
+
+\tableofcontents%
+
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{Acronyms}
+\printacronyms
+
+\chapter{List of Symbols}
+\input{Content/00_FrontMatter/3.0_Symbols}
+
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{\listfigurename}
+\listoffigures%
+
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{\listtablename}
+\listoftables%
+
+\mainmatter%
+%\part{General}%
+
+\input{Content/NewDivision.tex}
+
+\begin{appendices}
+    \crefalias{chapter}{appendix}
+\end{appendices}
+
+\backmatter%
+
+\printbibliography[heading=bibintoc]%
+
+\end{document}
